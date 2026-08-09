@@ -43,6 +43,35 @@
       "@context": "https://schema.org",
       "@graph": [
         {
+          "@type": "ProfilePage",
+          "@id": "https://www.ananyagulati.me/#profilepage",
+          "url": "https://www.ananyagulati.me/",
+          "name": "Ananya Gulati — Personal Profile & Portfolio",
+          "mainEntity": {
+            "@type": "Person",
+            "@id": "https://www.ananyagulati.me/#person",
+            "name": "Ananya Gulati",
+            "url": "https://www.ananyagulati.me/",
+            "image": "https://www.ananyagulati.me/profile.png",
+            "jobTitle": "AI-First Principal Software Engineer",
+            "email": "mailto:ananya97.mail@gmail.com",
+            "sameAs": [
+              "https://linkedin.com/in/ananya-gulati/",
+              "https://github.com/ananya-gulati",
+              "https://www.instagram.com/ananya.gulati101"
+            ],
+            "knowsAbout": [
+              "AI Software Architecture",
+              "Backend Engineering",
+              "Distributed Microservices",
+              "System Design",
+              "Python",
+              "Node.js",
+              "Cloud Infrastructure"
+            ]
+          }
+        },
+        {
           "@type": "WebSite",
           "@id": "https://www.ananyagulati.me/#website",
           "url": "https://www.ananyagulati.me/",
@@ -51,26 +80,15 @@
           "description": "Official personal portfolio of Ananya Gulati — AI-First Principal Software Engineer."
         },
         {
-          "@type": "Person",
-          "@id": "https://www.ananyagulati.me/#person",
-          "name": "Ananya Gulati",
-          "url": "https://www.ananyagulati.me/",
-          "image": "https://www.ananyagulati.me/profile.png",
-          "jobTitle": "AI-First Principal Software Engineer",
-          "email": "mailto:ananya97.mail@gmail.com",
-          "sameAs": [
-            "https://linkedin.com/in/ananya-gulati/",
-            "https://github.com/ananya-gulati",
-            "https://www.instagram.com/ananya.gulati101"
-          ],
-          "knowsAbout": [
-            "AI Software Architecture",
-            "Backend Engineering",
-            "Distributed Microservices",
-            "System Design",
-            "Python",
-            "Node.js",
-            "Cloud Infrastructure"
+          "@type": "BreadcrumbList",
+          "@id": "https://www.ananyagulati.me/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.ananyagulati.me/"
+            }
           ]
         }
       ]
