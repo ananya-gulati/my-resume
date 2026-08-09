@@ -357,26 +357,54 @@ input, textarea {
 }
 
 /* ==========================================================================
-   MOBILE DRAWER NAVIGATION
+   MOBILE DRAWER NAVIGATION & BACKDROP (GPU ACCELERATED)
    ========================================================================== */
+.drawer-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 1040;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+    will-change: opacity;
+}
+
+.drawer-backdrop.open {
+    opacity: 1;
+    visibility: visible;
+}
+
 .mobile-drawer {
     position: fixed;
     top: 0;
-    right: -300px;
+    right: 0;
     width: 300px;
+    max-width: 85vw;
     height: 100vh;
+    height: 100dvh;
     background-color: var(--bg-secondary);
     border-left: 1px solid var(--glass-border);
-    z-index: 105;
+    z-index: 1050;
     padding: 24px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    transition: right var(--transition-normal);
+    transform: translate3d(100%, 0, 0);
+    visibility: hidden;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.25s ease;
+    will-change: transform;
 }
 
 .mobile-drawer.open {
-    right: 0;
+    transform: translate3d(0, 0, 0);
+    visibility: visible;
 }
 
 .drawer-header {
@@ -1262,7 +1290,7 @@ a.info-value:hover {
 
 @media (max-width: 768px) {
     :root {
-        --section-padding-y: 60px;
+        --section-padding-y: 40px;
     }
     
     .nav-links {
@@ -1270,27 +1298,63 @@ a.info-value:hover {
     }
     
     .cv-btn {
-        display: none; /* Drawer handles CV download in mobile view */
+        display: inline-flex !important;
+        padding: 6px 12px;
+        font-size: 0.8rem;
+        border-radius: 8px;
+        gap: 4px;
     }
     
     .mobile-menu-toggle {
         display: block;
     }
+
+    .section-header {
+        margin-bottom: 28px;
+    }
+
+    .hero-section {
+        padding-top: 100px;
+        padding-bottom: 30px;
+        min-height: auto;
+    }
     
     .hero-title {
-        font-size: 2.5rem;
+        font-size: 2.2rem;
     }
     
     .hero-subtitle {
-        font-size: 1.4rem;
+        font-size: 1.2rem;
+        height: auto;
+        min-height: 36px;
+    }
+
+    .stat-1 {
+        top: -10px;
+        left: 0;
+    }
+
+    .avatar-card {
+        width: 280px;
+        max-width: 100%;
+        padding: 16px;
     }
     
     .skills-grid {
         grid-template-columns: 1fr;
+        gap: 16px;
     }
     
     .projects-grid {
         grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .projects-section, 
+    .skills-section, 
+    .experience-section, 
+    .about-section {
+        padding: 36px 0;
     }
     
     .form-row {
@@ -1304,14 +1368,20 @@ a.info-value:hover {
     }
     
     .timeline::before {
-        left: 21px;
+        left: 15px;
     }
     
     .timeline-item {
-        padding-left: 50px;
+        padding-left: 36px;
+        margin-bottom: 20px;
     }
     
     .timeline-dot {
-        left: 12px;
+        left: 6px;
+        top: 20px;
+    }
+
+    .scroll-reveal {
+        transform: translateY(10px);
     }
 }

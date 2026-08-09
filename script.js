@@ -6,19 +6,30 @@ document.addEventListener('DOMContentLoaded', () => {
     const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
     const mobileDrawer = document.querySelector('.mobile-drawer');
     const closeDrawer = document.querySelector('.close-drawer');
+    const drawerBackdrop = document.querySelector('.drawer-backdrop');
     const drawerLinks = document.querySelectorAll('.drawer-link');
 
-    function openMobileDrawer() {
+    function openMobileDrawer(e) {
+        if (e) e.preventDefault();
         mobileDrawer.classList.add('open');
+        if (drawerBackdrop) drawerBackdrop.classList.add('open');
+        document.body.style.overflow = 'hidden';
     }
 
-    function closeMobileDrawer() {
+    function closeMobileDrawer(e) {
+        if (e) e.preventDefault();
         mobileDrawer.classList.remove('open');
+        if (drawerBackdrop) drawerBackdrop.classList.remove('open');
+        document.body.style.overflow = '';
     }
 
     if (mobileMenuToggle && mobileDrawer && closeDrawer) {
         mobileMenuToggle.addEventListener('click', openMobileDrawer);
         closeDrawer.addEventListener('click', closeMobileDrawer);
+    }
+
+    if (drawerBackdrop) {
+        drawerBackdrop.addEventListener('click', closeMobileDrawer);
     }
 
     drawerLinks.forEach(link => {
@@ -132,7 +143,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const sections = document.querySelectorAll('section');
     const navLinks = document.querySelectorAll('.nav-link');
 
-    // Reveal options
+    // Reveal options (triggers early on mobile to avoid blank gaps while scrolling)
     const revealObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
@@ -140,8 +151,8 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }, {
-        threshold: 0.15,
-        rootMargin: '0px 0px -50px 0px'
+        threshold: 0.02,
+        rootMargin: '0px 0px 100px 0px'
     });
 
     revealElements.forEach(el => revealObserver.observe(el));
