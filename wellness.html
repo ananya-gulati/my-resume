@@ -906,6 +906,70 @@
             border: 1px solid rgba(63, 94, 77, 0.2);
             display: block;
         }
+
+        /* ===== 21-Day Sri Sri Yoga promo ===== */
+        .nav-link.nav-highlight { color: var(--accent-gold-dark); font-weight: 600; }
+        .promo-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 22px;
+            padding: 6px 16px 6px 6px;
+            border-radius: 50px;
+            background: var(--card-bg);
+            border: 1px solid rgba(203, 176, 121, 0.5);
+            color: var(--text-primary);
+            font-size: 0.88rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: var(--transition);
+            align-self: flex-start;
+        }
+        .promo-pill:hover { border-color: var(--accent-gold-dark); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(164, 134, 74, 0.15); }
+        .promo-new {
+            background: var(--accent-gold);
+            color: var(--text-primary);
+            border-radius: 50px;
+            padding: 3px 10px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+        .upcoming-section { padding: 0 0 40px; }
+        .upcoming-card {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 40px;
+            align-items: center;
+            padding: 44px 48px;
+            border-radius: 28px;
+            background: linear-gradient(135deg, var(--accent-green) 0%, var(--text-primary) 100%);
+            color: white;
+        }
+        .upcoming-card .section-tag { color: var(--accent-gold); }
+        .upcoming-title { font-size: 2rem; margin: 8px 0 12px; color: white; }
+        .upcoming-desc { color: rgba(255, 255, 255, 0.8); margin-bottom: 26px; }
+        .upcoming-facts { list-style: none; display: grid; gap: 14px; }
+        .upcoming-card .btn { white-space: nowrap; }
+        .upcoming-facts li { display: flex; align-items: center; gap: 12px; color: rgba(255, 255, 255, 0.9); }
+        .upcoming-facts i { font-size: 1.3rem; color: var(--accent-gold); }
+        .btn-gold { background-color: var(--accent-gold); color: var(--text-primary); }
+        .btn-gold:hover { background-color: white; transform: translateY(-2px); }
+        .btn-outline-light { background: transparent; color: white; border: 1px solid rgba(255, 255, 255, 0.5); }
+        .btn-outline-light:hover { background: rgba(255, 255, 255, 0.1); transform: translateY(-2px); }
+        @media (max-width: 992px) {
+            .promo-pill { align-self: center; }
+            .upcoming-card { grid-template-columns: 1fr; padding: 36px 28px; text-align: center; }
+            .upcoming-facts { justify-items: center; }
+            .upcoming-card .hero-actions { justify-content: center; }
+        }
+        @media (max-width: 520px) {
+            .promo-pill { font-size: 0.8rem; }
+            .upcoming-title { font-size: 1.6rem; }
+            .upcoming-card .hero-actions { flex-direction: column; gap: 12px; }
+            .upcoming-card .btn { justify-content: center; white-space: nowrap; }
+        }
     </style>
 </head>
 <body>
@@ -923,6 +987,7 @@
             </a>
             
             <nav class="nav-links">
+                <a href="sri-sri-yoga.html" class="nav-link nav-highlight js-yoga-promo">21-Day Yoga</a>
                 <a href="#about" class="nav-link active">About</a>
                 <a href="#programs" class="nav-link">Programs</a>
                 <a href="#journey" class="nav-link">My Journey</a>
@@ -944,6 +1009,7 @@
             <div class="container">
                 <div class="hero-grid">
                     <div class="hero-content">
+                        <a href="sri-sri-yoga.html" class="promo-pill js-yoga-promo"><span class="promo-new">New</span> 21-Day Sri Sri Yoga &middot; 11&ndash;31 Dec &middot; Live online <i class="bx bx-right-arrow-alt"></i></a>
                         <span class="hero-tag">Mindfulness & Well-being</span>
                         <h1 class="hero-title">Inner peace is the <span>foundation of success.</span></h1>
                         <p class="hero-subtitle">
@@ -971,6 +1037,29 @@
                             <span class="badge-text">Art of Living<br>Teacher</span>
                         </div>
                     </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Upcoming Program: 21-Day Sri Sri Yoga -->
+        <section id="upcoming" class="upcoming-section js-yoga-promo">
+            <div class="container">
+                <div class="upcoming-card">
+                    <div>
+                        <span class="section-tag">Upcoming Program</span>
+                        <h2 class="upcoming-title">21-Day Sri Sri Yoga Challenge</h2>
+                        <p class="upcoming-desc">Yoga, pranayama and guided meditation, live online every morning. Close 2026 strong and step into the new year with the habit already built.</p>
+                        <div class="hero-actions">
+                            <a href="https://aolt.in/1084528" target="_blank" rel="noopener" class="btn btn-gold">Register Now <i class="bx bx-right-arrow-alt"></i></a>
+                            <a href="sri-sri-yoga.html" class="btn btn-outline-light">See Details</a>
+                        </div>
+                    </div>
+                    <ul class="upcoming-facts">
+                        <li><i class="bx bx-calendar"></i> 11&ndash;31 December 2026 (21 days)</li>
+                        <li><i class="bx bx-time-five"></i> 7:30&ndash;8:30 AM IST, every morning</li>
+                        <li><i class="bx bx-video"></i> Live online, join from anywhere</li>
+                        <li><i class="bx bx-leaf"></i> &#8377;1,500 for all 21 days</li>
+                    </ul>
                 </div>
             </div>
         </section>
@@ -1172,6 +1261,10 @@
                                 <div class="contact-icon"><i class="bx bx-envelope"></i></div>
                                 <span>ananya97.mail@gmail.com</span>
                             </a>
+                            <a href="https://wa.me/918452094055" target="_blank" rel="noopener" class="contact-detail-item">
+                                <div class="contact-icon"><i class="bx bxl-whatsapp"></i></div>
+                                <span>+91 84520 94055 (WhatsApp)</span>
+                            </a>
                             <a href="tel:+918574564055" class="contact-detail-item">
                                 <div class="contact-icon"><i class="bx bx-phone"></i></div>
                                 <span>+91 8574564055</span>
@@ -1233,6 +1326,11 @@
     </footer>
 
     <script>
+        // Hide the 21-Day Sri Sri Yoga promo once the batch has ended (31 Dec 2026, 8:30 AM IST)
+        if (new Date() > new Date('2026-12-31T08:30:00+05:30')) {
+            document.querySelectorAll('.js-yoga-promo').forEach(el => el.style.display = 'none');
+        }
+
         // Simple scrollspy & active nav states
         const sections = document.querySelectorAll('section[id]');
         const navLinks = document.querySelectorAll('.nav-link');
