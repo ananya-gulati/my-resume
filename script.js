@@ -56,11 +56,11 @@ document.addEventListener('DOMContentLoaded', () => {
        ========================================================================== */
     const typewriterEl = document.getElementById('typewriter');
     const phrases = [
-        "AI-First Developer workflows",
-        "Scalable Backend Services",
+        "Agentic AI Copilots",
+        "Big Data Pipelines on Databricks",
         "High-Performance APIs",
-        "Configurable Architectures",
-        "Robust Cloud Microservices"
+        "Event-Driven Microservices",
+        "Configurable Architectures"
     ];
     
     let phraseIndex = 0;
