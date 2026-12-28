@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLM context length memory calculator (KV cache)</title>
+    <meta name="description" content="A model that fits at 8k tokens can run out of memory at 32k. Work out the RAM for weights and context, with a calculator and the formula behind it.">
+    <meta name="author" content="Ananya Gulati">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.ananyagulati.me/blog/llm-context-length-memory-calculator/">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="alternate" type="application/rss+xml" title="Ananya Gulati" href="/blog/feed.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Ananya Gulati">
+    <meta property="og:url" content="https://www.ananyagulati.me/blog/llm-context-length-memory-calculator/">
+    <meta property="og:title" content="LLM context length memory calculator (KV cache)">
+    <meta property="og:description" content="A model that fits at 8k tokens can run out of memory at 32k. Work out the RAM for weights and context, with a calculator and the formula behind it.">
+    <meta property="og:image" content="https://www.ananyagulati.me/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"LLM context length memory calculator: what a longer prompt costs in RAM","description":"A model that fits at 8k tokens can run out of memory at 32k. Work out the RAM for weights and context, with a calculator and the formula behind it.","datePublished":"2026-12-29","dateModified":"2026-12-29","url":"https://www.ananyagulati.me/blog/llm-context-length-memory-calculator/","mainEntityOfPage":"https://www.ananyagulati.me/blog/llm-context-length-memory-calculator/","image":"https://www.ananyagulati.me/og-image.png","author":{"@type":"Person","@id":"https://www.ananyagulati.me/#person","name":"Ananya Gulati","url":"https://www.ananyagulati.me/"}}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/blog/blog.css">
+    <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'dark')}catch(e){}</script>
+</head>
+<body class="blog-body">
+    <div class="grid-overlay"></div>
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo"><span class="logo-accent">&lt;</span>Ananya<span class="logo-accent">.G /&gt;</span></a>
+            <nav class="nav-links">
+                <a href="/#about" class="nav-link">About</a>
+                <a href="/#experience" class="nav-link">Experience</a>
+                <a href="/#projects" class="nav-link">Projects</a>
+                <a href="/blog/" class="nav-link active">Blog</a>
+                <a href="/#contact" class="nav-link">Contact</a>
+                <a href="/wellness.html" class="nav-link">Mindfulness</a>
+            </nav>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="theme-btn" aria-label="Toggle theme"><i class="bx bx-sun sun-icon"></i><i class="bx bx-moon moon-icon"></i></button>
+                <button class="mobile-menu-toggle" aria-label="Open menu"><i class="bx bx-menu-alt-right"></i></button>
+            </div>
+        </div>
+    </header>
+    <div class="drawer-backdrop"></div>
+    <div class="mobile-drawer">
+        <div>
+            <div class="drawer-header"><span class="logo">&lt;Ananya.G /&gt;</span><button class="close-drawer" aria-label="Close menu"><i class="bx bx-x"></i></button></div>
+            <nav class="drawer-links">
+                <a href="/#about" class="drawer-link">About</a>
+                <a href="/#experience" class="drawer-link">Experience</a>
+                <a href="/#projects" class="drawer-link">Projects</a>
+                <a href="/blog/" class="drawer-link">Blog</a>
+                <a href="/#contact" class="drawer-link">Contact</a>
+                <a href="/wellness.html" class="drawer-link">Mindfulness</a>
+            </nav>
+        </div>
+    </div>
+    <main class="blog-main">
+        <article class="post">
+            <p class="crumb"><a href="/blog/">Blog</a></p>
+            <h1>LLM context length memory calculator: what a longer prompt costs in RAM</h1>
+            <p class="meta">By <a href="/">Ananya Gulati</a> &middot; 29 December 2026 &middot; 3 min read</p>
+            
+<p>A model&#39;s download size tells you only half of what it needs. The other half is the context: every token in the conversation takes memory, and it adds up faster than most people expect.</p>
+<p>Llama 3.1 8B at 4-bit takes about 4.6 GB for its weights. Give it 32,000 tokens of context and it needs another 4 GB. At its full 128,000 tokens, the context alone takes 16 GB, more than three times the model itself.</p>
+<form class="calc" id="memory-calc" onsubmit="return false">
+<div class="calc-grid">
+<label>Model<select id="m-preset">
+<option value="llama-3.1-8b">Llama 3.1 8B</option>
+<option value="llama-3.2-1b">Llama 3.2 1B</option>
+<option value="llama-3.2-3b">Llama 3.2 3B</option>
+<option value="qwen2.5-14b">Qwen2.5 14B</option>
+<option value="llama-3.1-70b">Llama 3.1 70B</option>
+<option value="custom">Another model</option>
+</select></label>
+<label>Precision<select id="m-bits">
+<option value="4.9">Q4_K_M (about 4.9 bits)</option>
+<option value="5.7">Q5_K_M (about 5.7 bits)</option>
+<option value="8.5">Q8_0 (about 8.5 bits)</option>
+<option value="16">16-bit</option>
+</select></label>
+<label>Context length, in tokens<input id="m-ctx" type="number" min="1" step="1" value="8192" inputmode="numeric"></label>
+</div>
+<details><summary>Model details</summary>
+<div class="calc-grid">
+<label>Parameters, in billions<input id="m-params" type="number" min="0.01" step="any" value="8.03" inputmode="decimal"></label>
+<label>Layers<input id="m-layers" type="number" min="1" step="1" value="32" inputmode="numeric"></label>
+<label>Key/value heads<input id="m-kv" type="number" min="1" step="1" value="8" inputmode="numeric"></label>
+<label>Size of each head<input id="m-head" type="number" min="1" step="1" value="128" inputmode="numeric"></label>
+</div>
+</details>
+<output for="m-preset m-bits m-ctx m-params m-layers m-kv m-head"><span class="calc-total" id="m-total"></span><p class="calc-detail" id="m-detail"></p></output>
+</form><p>GB here means the same as on a RAM label (2<sup>30</sup> bytes). The context is counted at 16-bit, which is the usual default.</p>
+<h2>The formula</h2>
+<p><strong>Weights</strong> = parameters × bits per weight ÷ 8</p>
+<p><strong>Context</strong> = 2 × layers × key/value heads × head size × 2 bytes × tokens</p>
+<p>The first 2 is there because the model stores a key and a value for each token. The second is the two bytes in a 16-bit number. This store is called the KV cache.</p>
+<p>For Llama 3.1 8B that is 2 × 32 × 8 × 128 × 2 = 131,072 bytes, or 128 KB for every token. So 8,192 tokens cost exactly 1 GB.</p>
+<h2>How it adds up</h2>
+<p>Context memory alone, on top of the weights:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Weights at Q4_K_M</th>
+<th>8k tokens</th>
+<th>32k tokens</th>
+<th>128k tokens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Llama 3.2 1B</td>
+<td>0.7 GB</td>
+<td>0.3 GB</td>
+<td>1.0 GB</td>
+<td>4.0 GB</td>
+</tr>
+<tr>
+<td>Llama 3.2 3B</td>
+<td>1.8 GB</td>
+<td>0.9 GB</td>
+<td>3.5 GB</td>
+<td>14.0 GB</td>
+</tr>
+<tr>
+<td>Llama 3.1 8B</td>
+<td>4.6 GB</td>
+<td>1.0 GB</td>
+<td>4.0 GB</td>
+<td>16.0 GB</td>
+</tr>
+<tr>
+<td>Qwen2.5 14B</td>
+<td>8.4 GB</td>
+<td>1.5 GB</td>
+<td>6.0 GB</td>
+<td>24.0 GB</td>
+</tr>
+<tr>
+<td>Llama 3.1 70B</td>
+<td>40.3 GB</td>
+<td>2.5 GB</td>
+<td>10.0 GB</td>
+<td>40.0 GB</td>
+</tr>
+</tbody></table></div>
+<p>The 3B row is the surprising one. It has well under half the parameters of the 8B model but needs almost as much memory per token, because the cache depends on layers and heads, not on parameter count.</p>
+<h2>What this means on a 16 GB Mac</h2>
+<p>A Mac shares its memory between the system and the GPU, and macOS holds some back. On my 16 GB MacBook Air (M5), MLX can use about 11.8 GB, and <a href="https://levelup.gitconnected.com/a-16gb-mac-mini-gives-local-ai-11-8gb-not-16-googles-12b-model-still-fit-with-4-6gb-left-43965e5f1a73" target="_blank" rel="noopener">a test on an M4 Mac mini</a> got the same. <a href="https://pub.towardsai.net/is-a-16gb-mac-mini-enough-for-local-llms-m6-2026-efd2a80ca3d1" target="_blank" rel="noopener">Another write-up</a> puts it at 10.7 GB. llama.cpp prints your own figure at startup, as <code>recommendedMaxWorkingSetSize</code>.</p>
+<p>Take the lower number and leave 0.5 GB for the runtime:</p>
+<ul>
+<li><strong>Llama 3.1 8B at Q4_K_M</strong> leaves room for roughly 46,000 tokens.</li>
+<li><strong>Qwen2.5 14B at Q4_K_M</strong> leaves room for fewer than 10,000 tokens.</li>
+</ul>
+<p>Both &quot;run on 16 GB&quot;. Only one of them can read a long document.</p>
+<h2>When you run out</h2>
+<p>Try these in order, cheapest first:</p>
+<ol>
+<li><strong>Set a smaller context.</strong> Many tools reserve the whole context at startup, whether you use it or not.</li>
+<li><strong>Store the cache at 8-bit.</strong> llama.cpp has <code>--cache-type-k</code> and <code>--cache-type-v</code> for this. It roughly halves the context memory. Check the output quality on your own prompts.</li>
+<li><strong>Use a smaller model</strong> before dropping below 4-bit.</li>
+<li><strong>Rent a bigger GPU for the few jobs that need it.</strong> A 24 GB or 48 GB card by the hour on <a href="https://www.runpod.io/pricing" target="_blank" rel="noopener" data-program="Runpod">Runpod</a> costs far less than new hardware if you need it a few times a month. The <a href="/blog/qlora-fine-tuning-cost-calculator/">fine-tuning cost calculator</a> shows how to price a session.</li>
+</ol>
+<h2>Using the calculator for a newer model</h2>
+<p>Choose &quot;Another model&quot;, open &quot;Model details&quot;, and look up these values in the model&#39;s <code>config.json</code> on Hugging Face. The parameter count is on the model page.</p>
+<ul>
+<li>Layers: <code>num_hidden_layers</code></li>
+<li>Key/value heads: <code>num_key_value_heads</code></li>
+<li>Size of each head: <code>head_dim</code>, or <code>hidden_size</code> ÷ <code>num_attention_heads</code> if it isn&#39;t listed</li>
+</ul>
+<p>Some newer models use sliding-window attention or other designs that store less. For those, treat the result as an upper limit.</p>
+<p>Training is a different sum, because the batch takes most of the memory. I measured that when I <a href="/blog/train-gpt-from-scratch-macbook-air/">trained a small GPT on the same laptop</a>.</p>
+
+        </article>
+        <aside class="more"><h2>More articles</h2><ul class="post-list">
+            <li><a href="/blog/train-gpt-from-scratch-macbook-air/"><h3>I trained a GPT from scratch on a 16 GB MacBook Air. It took 11 hours</h3><p>A 30-million-parameter GPT trained on a 16 GB M5 MacBook Air: real speed, memory use and loss, the crash that came first, and what the model learned.</p><span class="meta">29 December 2026 &middot; 5 min read</span></a></li>
+            <li><a href="/blog/python-ai-agent-ram-usage/"><h3>How much RAM does a Python AI agent use? Measured, with server costs</h3><p>Measured memory for FastAPI, the OpenAI and Anthropic SDKs, LangGraph and Chroma, then what a server that size costs on DigitalOcean and Hostinger over two years.</p><span class="meta">29 December 2026 &middot; 3 min read</span></a></li>
+            <li><a href="/blog/qlora-fine-tuning-cost-calculator/"><h3>QLoRA fine-tuning cost calculator: price your own run</h3><p>Published fine-tuning costs vary widely because datasets do. Use your token count, measured speed and GPU rate to price your own run before you start.</p><span class="meta">29 December 2026 &middot; 3 min read</span></a></li>
+</ul></aside>
+    </main>
+    <footer class="main-footer">
+        <div class="footer-container">
+            <p class="copyright">&copy; 2026 Ananya Gulati &middot; <a href="/blog/disclosure/">Affiliate disclosure</a> &middot; <a href="/blog/feed.xml">RSS</a></p>
+            <div class="footer-links">
+                <a href="https://linkedin.com/in/ananya-gulati/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bx bxl-linkedin"></i></a>
+                <a href="https://github.com/ananya-gulati" target="_blank" rel="noopener" aria-label="GitHub"><i class="bx bxl-github"></i></a>
+            </div>
+        </div>
+    </footer>
+    <script src="/script.js"></script>
+    
+    <script src="/blog/blog.js"></script>
+    <script src="/blog/calc-memory.js"></script>
+</body>
+</html>

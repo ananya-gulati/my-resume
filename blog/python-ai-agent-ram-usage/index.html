@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How much RAM does a Python AI agent use? Measured</title>
+    <meta name="description" content="Measured memory for FastAPI, the OpenAI and Anthropic SDKs, LangGraph and Chroma, then what a server that size costs on DigitalOcean and Hostinger over two years.">
+    <meta name="author" content="Ananya Gulati">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.ananyagulati.me/blog/python-ai-agent-ram-usage/">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="alternate" type="application/rss+xml" title="Ananya Gulati" href="/blog/feed.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Ananya Gulati">
+    <meta property="og:url" content="https://www.ananyagulati.me/blog/python-ai-agent-ram-usage/">
+    <meta property="og:title" content="How much RAM does a Python AI agent use? Measured">
+    <meta property="og:description" content="Measured memory for FastAPI, the OpenAI and Anthropic SDKs, LangGraph and Chroma, then what a server that size costs on DigitalOcean and Hostinger over two years.">
+    <meta property="og:image" content="https://www.ananyagulati.me/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"How much RAM does a Python AI agent use? Measured, with server costs","description":"Measured memory for FastAPI, the OpenAI and Anthropic SDKs, LangGraph and Chroma, then what a server that size costs on DigitalOcean and Hostinger over two years.","datePublished":"2026-12-29","dateModified":"2026-12-29","url":"https://www.ananyagulati.me/blog/python-ai-agent-ram-usage/","mainEntityOfPage":"https://www.ananyagulati.me/blog/python-ai-agent-ram-usage/","image":"https://www.ananyagulati.me/og-image.png","author":{"@type":"Person","@id":"https://www.ananyagulati.me/#person","name":"Ananya Gulati","url":"https://www.ananyagulati.me/"}}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/blog/blog.css">
+    <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'dark')}catch(e){}</script>
+</head>
+<body class="blog-body">
+    <div class="grid-overlay"></div>
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo"><span class="logo-accent">&lt;</span>Ananya<span class="logo-accent">.G /&gt;</span></a>
+            <nav class="nav-links">
+                <a href="/#about" class="nav-link">About</a>
+                <a href="/#experience" class="nav-link">Experience</a>
+                <a href="/#projects" class="nav-link">Projects</a>
+                <a href="/blog/" class="nav-link active">Blog</a>
+                <a href="/#contact" class="nav-link">Contact</a>
+                <a href="/wellness.html" class="nav-link">Mindfulness</a>
+            </nav>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="theme-btn" aria-label="Toggle theme"><i class="bx bx-sun sun-icon"></i><i class="bx bx-moon moon-icon"></i></button>
+                <button class="mobile-menu-toggle" aria-label="Open menu"><i class="bx bx-menu-alt-right"></i></button>
+            </div>
+        </div>
+    </header>
+    <div class="drawer-backdrop"></div>
+    <div class="mobile-drawer">
+        <div>
+            <div class="drawer-header"><span class="logo">&lt;Ananya.G /&gt;</span><button class="close-drawer" aria-label="Close menu"><i class="bx bx-x"></i></button></div>
+            <nav class="drawer-links">
+                <a href="/#about" class="drawer-link">About</a>
+                <a href="/#experience" class="drawer-link">Experience</a>
+                <a href="/#projects" class="drawer-link">Projects</a>
+                <a href="/blog/" class="drawer-link">Blog</a>
+                <a href="/#contact" class="drawer-link">Contact</a>
+                <a href="/wellness.html" class="drawer-link">Mindfulness</a>
+            </nav>
+        </div>
+    </div>
+    <main class="blog-main">
+        <article class="post">
+            <p class="crumb"><a href="/blog/">Blog</a></p>
+            <h1>How much RAM does a Python AI agent use? Measured, with server costs</h1>
+            <p class="meta">By <a href="/">Ananya Gulati</a> &middot; 29 December 2026 &middot; 3 min read</p>
+            
+<p>If your agent calls a hosted model such as Claude or GPT, the model runs on someone else&#39;s computer. Your server only runs Python, and that needs less memory than most hosting guides suggest.</p>
+<p>These are measurements of one Python process after loading each set of libraries:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>What&#39;s loaded</th>
+<th>Memory</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Bare Python</td>
+<td>11 MB</td>
+</tr>
+<tr>
+<td>FastAPI and uvicorn</td>
+<td>43 MB</td>
+</tr>
+<tr>
+<td>FastAPI and the OpenAI SDK</td>
+<td>66 MB</td>
+</tr>
+<tr>
+<td>FastAPI and the Anthropic SDK</td>
+<td>108 MB</td>
+</tr>
+<tr>
+<td>FastAPI, LangGraph and LangChain OpenAI</td>
+<td>114 MB</td>
+</tr>
+<tr>
+<td>The LangGraph row, plus Chroma holding 10,000 vectors</td>
+<td>367 MB</td>
+</tr>
+</tbody></table></div>
+<p>Each figure is the median of five runs on Linux with Python 3.13. It is an idle baseline: your own data, open requests and extra workers come on top. Run it on your own machine with <a href="/blog/measure.py">the script</a>.</p>
+<h2>What size to rent</h2>
+<ul>
+<li><strong>1 GB</strong> is enough for one small agent that calls a hosted model. It gets tight when you build Docker images on the server.</li>
+<li><strong>2 GB</strong> is a comfortable start with a small database or vector store alongside.</li>
+<li><strong>4 GB</strong> makes sense once you run several workers, Postgres and a queue together.</li>
+<li><strong>8 GB or more</strong> is for running a small model on the server itself, slowly, on the CPU. Check the <a href="/blog/llm-context-length-memory-calculator/">memory calculator</a> first.</li>
+</ul>
+<p>Uvicorn starts a full copy of your app for each worker. Four workers of the LangGraph row take about 460 MB before the first request.</p>
+<h2>What that costs</h2>
+<p>DigitalOcean bills by the hour. Hostinger&#39;s lowest price needs 24 months paid upfront. List prices, before tax, checked on 28 December 2026:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Server</th>
+<th>Size</th>
+<th>You pay</th>
+<th>24 months</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://www.digitalocean.com/pricing/droplets" target="_blank" rel="noopener" data-program="DigitalOcean">DigitalOcean</a> Basic</td>
+<td>1 GB, 1 vCPU</td>
+<td>$6 a month</td>
+<td>$144</td>
+</tr>
+<tr>
+<td>DigitalOcean Basic</td>
+<td>2 GB, 1 vCPU</td>
+<td>$12 a month</td>
+<td>$288</td>
+</tr>
+<tr>
+<td>DigitalOcean Basic</td>
+<td>4 GB, 2 vCPU</td>
+<td>$24 a month</td>
+<td>$576</td>
+</tr>
+<tr>
+<td>DigitalOcean Basic</td>
+<td>8 GB, 4 vCPU</td>
+<td>$48 a month</td>
+<td>$1,152</td>
+</tr>
+<tr>
+<td><a href="https://www.hostinger.com/vps-hosting" target="_blank" rel="noopener" data-program="Hostinger">Hostinger</a> KVM 1</td>
+<td>4 GB, 1 vCPU</td>
+<td>Upfront</td>
+<td>$155.76</td>
+</tr>
+<tr>
+<td>Hostinger KVM 2</td>
+<td>8 GB, 2 vCPU</td>
+<td>Upfront</td>
+<td>$215.76</td>
+</tr>
+</tbody></table></div>
+<p>Hostinger&#39;s prices go up at renewal: KVM 1 from $6.49 to $11.99 a month, and KVM 2 from $8.99 to $14.99.</p>
+<h2>The break-even point</h2>
+<p>Hostinger is much cheaper per gigabyte, but only if you keep the server.</p>
+<p>Its KVM 1 costs $155.76 on day one. A 2 GB DigitalOcean server reaches that total after 13 months. A 4 GB one gets there in about six and a half months, though it has a second vCPU.</p>
+<p>For a weekend test, it isn&#39;t close. A 2 GB DigitalOcean server costs $0.01786 an hour, so 48 hours comes to $0.86. Delete the server when you finish, because one that is only switched off still costs money.</p>
+<h2>Which one to pick</h2>
+<ul>
+<li><strong>Still experimenting:</strong> DigitalOcean, by the hour. Most side projects don&#39;t last 13 months, and paying upfront is a bet that yours will.</li>
+<li><strong>Running something you know you&#39;ll keep:</strong> Hostinger KVM 1 or KVM 2. You get more memory for the money.</li>
+<li><strong>Lowest price for a steady server:</strong> look at Hetzner too. <a href="https://findstack.com/resources/hetzner-vs-digitalocean-for-openclaw" target="_blank" rel="noopener">One comparison</a> found DigitalOcean cost 5.2 times as much for the same cores and memory. Check that its regions suit your users.</li>
+<li><strong>Runs a few times a day:</strong> you may not need a server at all. A scheduled serverless function may cost nothing at that volume.</li>
+</ul>
+<h2>Before you put an agent on a server</h2>
+<p>Set a spending limit with your model provider first. A loop that keeps calling a paid API can cost more in a night than the server does in a year. Keep API keys in environment variables, and don&#39;t expose the agent&#39;s port without a login in front of it.</p>
+
+        </article>
+        <aside class="more"><h2>More articles</h2><ul class="post-list">
+            <li><a href="/blog/train-gpt-from-scratch-macbook-air/"><h3>I trained a GPT from scratch on a 16 GB MacBook Air. It took 11 hours</h3><p>A 30-million-parameter GPT trained on a 16 GB M5 MacBook Air: real speed, memory use and loss, the crash that came first, and what the model learned.</p><span class="meta">29 December 2026 &middot; 5 min read</span></a></li>
+            <li><a href="/blog/llm-context-length-memory-calculator/"><h3>LLM context length memory calculator: what a longer prompt costs in RAM</h3><p>A model that fits at 8k tokens can run out of memory at 32k. Work out the RAM for weights and context, with a calculator and the formula behind it.</p><span class="meta">29 December 2026 &middot; 3 min read</span></a></li>
+            <li><a href="/blog/qlora-fine-tuning-cost-calculator/"><h3>QLoRA fine-tuning cost calculator: price your own run</h3><p>Published fine-tuning costs vary widely because datasets do. Use your token count, measured speed and GPU rate to price your own run before you start.</p><span class="meta">29 December 2026 &middot; 3 min read</span></a></li>
+</ul></aside>
+    </main>
+    <footer class="main-footer">
+        <div class="footer-container">
+            <p class="copyright">&copy; 2026 Ananya Gulati &middot; <a href="/blog/disclosure/">Affiliate disclosure</a> &middot; <a href="/blog/feed.xml">RSS</a></p>
+            <div class="footer-links">
+                <a href="https://linkedin.com/in/ananya-gulati/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bx bxl-linkedin"></i></a>
+                <a href="https://github.com/ananya-gulati" target="_blank" rel="noopener" aria-label="GitHub"><i class="bx bxl-github"></i></a>
+            </div>
+        </div>
+    </footer>
+    <script src="/script.js"></script>
+    
+    <script src="/blog/blog.js"></script>
+    
+</body>
+</html>

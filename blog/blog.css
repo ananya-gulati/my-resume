@@ -1,0 +1,68 @@
+/* Blog pages. Colours and fonts come from /styles.css. */
+.blog-main { max-width: 740px; margin: 0 auto; padding: 128px 24px 24px; }
+.blog-body .nav-links { gap: 28px; }
+.blog-main h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; margin-bottom: 14px; }
+.lede { font-size: 1.15rem; color: var(--text-secondary); margin-bottom: 36px; }
+.meta { font-size: 0.9rem; color: var(--text-secondary); }
+.crumb { font-size: 0.9rem; margin-bottom: 14px; }
+.crumb a, .meta a, .copyright a { color: var(--text-secondary); text-decoration: underline; text-underline-offset: 3px; }
+.blog-body .copyright { color: var(--text-secondary); }
+
+.post { font-size: 1.0625rem; line-height: 1.72; }
+.post > p, .post > ul, .post > ol, .post > .table-wrap, .post > pre, .post > .calc { margin-top: 20px; }
+.post .crumb { margin-top: 0; }
+.post .meta { margin: 0 0 28px; }
+.post h2 { font-size: 1.5rem; margin-top: 48px; text-wrap: balance; }
+.post h3 { font-size: 1.15rem; margin-top: 32px; }
+.post ul, .post ol { padding-left: 22px; }
+.post ul { list-style: disc; }
+.post li + li { margin-top: 8px; }
+.post p a, .post li a, .post td a { color: var(--accent-link); text-decoration: underline; text-underline-offset: 3px; }
+[data-theme="dark"] { --accent-link: #a5b4fc; }
+[data-theme="light"] { --accent-link: #4338ca; }
+.aff-tag { font-size: 0.8em; color: var(--text-secondary); }
+.disclosure { font-size: 0.95rem; background: var(--bg-tertiary); border-radius: 10px; padding: 14px 18px; }
+.post code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88em; background: var(--bg-tertiary); padding: 2px 6px; border-radius: 5px; overflow-wrap: anywhere; }
+.post pre { background: var(--bg-tertiary); border-radius: 10px; padding: 16px 18px; overflow-x: auto; }
+.post pre code { background: none; padding: 0; overflow-wrap: normal; }
+
+.table-wrap { overflow-x: auto; }
+.post table { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.45; font-variant-numeric: tabular-nums; }
+.post th, .post td { text-align: left; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--glass-border); vertical-align: top; }
+.post th { font-weight: 600; border-bottom-color: var(--text-tertiary); }
+
+.calc { background: var(--bg-secondary); border: 1px solid var(--glass-border); border-radius: 14px; padding: 22px; }
+.calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.calc label { display: block; font-size: 0.9rem; font-weight: 500; line-height: 1.4; }
+.calc input, .calc select { display: block; width: 100%; margin-top: 6px; padding: 10px 12px; font: inherit; font-size: 1rem; color: var(--text-primary); background: var(--bg-primary); border: 1px solid var(--text-tertiary); border-radius: 8px; }
+.calc input:focus-visible, .calc select:focus-visible, .blog-body a:focus-visible, .blog-body button:focus-visible { outline: 2px solid var(--accent-link); outline-offset: 2px; }
+.calc output { display: block; margin-top: 20px; }
+.calc-total { font-family: var(--font-heading); font-size: 1.7rem; font-weight: 600; line-height: 1.25; }
+.calc-detail { color: var(--text-secondary); font-size: 0.95rem; margin-top: 4px; }
+
+.post .post-list, .post-list { list-style: none; padding: 0; }
+.post-list li { border-top: 1px solid var(--glass-border); }
+.post-list li a { display: block; padding: 22px 0; }
+.post-list h2, .post-list h3 { font-size: 1.25rem; transition: color 0.2s ease; }
+.post-list a:hover h2, .post-list a:hover h3 { color: var(--accent-link); }
+.post-list p { color: var(--text-secondary); margin: 6px 0 8px; }
+.more { margin-top: 64px; }
+.more > h2 { font-size: 1.2rem; margin-bottom: 14px; }
+@media (max-width: 768px) { .blog-main { padding: 108px 20px 16px; } .blog-body .footer-container { gap: 16px; } }
+.calc details { margin-top: 16px; }
+.calc summary { cursor: pointer; font-size: 0.9rem; font-weight: 500; color: var(--accent-link); padding: 4px 0; }
+.calc details .calc-grid { margin-top: 12px; }
+@media (max-width: 480px) { .post table { font-size: 0.875rem; } .post th, .post td { padding-right: 10px; } }
+.post > .chart { margin-top: 24px; }
+.chart figcaption { font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 8px; }
+.chart-plot { position: relative; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart svg text { fill: var(--text-secondary); font-family: var(--font-body); font-size: 12px; }
+.chart svg .end { fill: var(--text-primary); font-weight: 600; }
+.chart .grid { stroke: var(--glass-border); stroke-width: 1; }
+.chart .line { fill: none; stroke: var(--accent-1); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart .dot { fill: var(--accent-1); stroke: var(--bg-primary); stroke-width: 2; }
+.chart .cross { stroke: var(--text-tertiary); stroke-width: 1; }
+.chart-tip { position: absolute; top: 0; pointer-events: none; background: var(--bg-tertiary); border: 1px solid var(--glass-border); border-radius: 8px; padding: 6px 10px; font-size: 0.85rem; line-height: 1.4; white-space: nowrap; }
+.chart-tip strong { display: block; }
+.chart summary { cursor: pointer; font-size: 0.9rem; font-weight: 500; color: var(--accent-link); padding: 8px 0; }

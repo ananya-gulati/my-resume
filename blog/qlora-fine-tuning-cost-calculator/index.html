@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QLoRA fine-tuning cost calculator: price your run</title>
+    <meta name="description" content="Published fine-tuning costs vary widely because datasets do. Use your token count, measured speed and GPU rate to price your own run before you start.">
+    <meta name="author" content="Ananya Gulati">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.ananyagulati.me/blog/qlora-fine-tuning-cost-calculator/">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="alternate" type="application/rss+xml" title="Ananya Gulati" href="/blog/feed.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Ananya Gulati">
+    <meta property="og:url" content="https://www.ananyagulati.me/blog/qlora-fine-tuning-cost-calculator/">
+    <meta property="og:title" content="QLoRA fine-tuning cost calculator: price your run">
+    <meta property="og:description" content="Published fine-tuning costs vary widely because datasets do. Use your token count, measured speed and GPU rate to price your own run before you start.">
+    <meta property="og:image" content="https://www.ananyagulati.me/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"QLoRA fine-tuning cost calculator: price your own run","description":"Published fine-tuning costs vary widely because datasets do. Use your token count, measured speed and GPU rate to price your own run before you start.","datePublished":"2026-12-29","dateModified":"2026-12-29","url":"https://www.ananyagulati.me/blog/qlora-fine-tuning-cost-calculator/","mainEntityOfPage":"https://www.ananyagulati.me/blog/qlora-fine-tuning-cost-calculator/","image":"https://www.ananyagulati.me/og-image.png","author":{"@type":"Person","@id":"https://www.ananyagulati.me/#person","name":"Ananya Gulati","url":"https://www.ananyagulati.me/"}}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/blog/blog.css">
+    <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'dark')}catch(e){}</script>
+</head>
+<body class="blog-body">
+    <div class="grid-overlay"></div>
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo"><span class="logo-accent">&lt;</span>Ananya<span class="logo-accent">.G /&gt;</span></a>
+            <nav class="nav-links">
+                <a href="/#about" class="nav-link">About</a>
+                <a href="/#experience" class="nav-link">Experience</a>
+                <a href="/#projects" class="nav-link">Projects</a>
+                <a href="/blog/" class="nav-link active">Blog</a>
+                <a href="/#contact" class="nav-link">Contact</a>
+                <a href="/wellness.html" class="nav-link">Mindfulness</a>
+            </nav>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="theme-btn" aria-label="Toggle theme"><i class="bx bx-sun sun-icon"></i><i class="bx bx-moon moon-icon"></i></button>
+                <button class="mobile-menu-toggle" aria-label="Open menu"><i class="bx bx-menu-alt-right"></i></button>
+            </div>
+        </div>
+    </header>
+    <div class="drawer-backdrop"></div>
+    <div class="mobile-drawer">
+        <div>
+            <div class="drawer-header"><span class="logo">&lt;Ananya.G /&gt;</span><button class="close-drawer" aria-label="Close menu"><i class="bx bx-x"></i></button></div>
+            <nav class="drawer-links">
+                <a href="/#about" class="drawer-link">About</a>
+                <a href="/#experience" class="drawer-link">Experience</a>
+                <a href="/#projects" class="drawer-link">Projects</a>
+                <a href="/blog/" class="drawer-link">Blog</a>
+                <a href="/#contact" class="drawer-link">Contact</a>
+                <a href="/wellness.html" class="drawer-link">Mindfulness</a>
+            </nav>
+        </div>
+    </div>
+    <main class="blog-main">
+        <article class="post">
+            <p class="crumb"><a href="/blog/">Blog</a></p>
+            <h1>QLoRA fine-tuning cost calculator: price your own run</h1>
+            <p class="meta">By <a href="/">Ananya Gulati</a> &middot; 29 December 2026 &middot; 3 min read</p>
+            
+<p>Search for the cost of fine-tuning an 8B model and you will find figures from under a dollar to about $20. They can all be right, because each one assumes a different dataset. The useful number is the one for yours, and you can get it with a two-minute test.</p>
+<form class="calc" id="gpu-calc" onsubmit="return false">
+<div class="calc-grid">
+<label>Tokens in your dataset<input id="g-tokens" type="number" min="1" step="any" value="2000000" inputmode="numeric"></label>
+<label>Passes over the data (epochs)<input id="g-epochs" type="number" min="0.1" step="any" value="3" inputmode="decimal"></label>
+<label>Training speed, tokens per second<input id="g-tps" type="number" min="1" step="any" value="1500" inputmode="numeric"></label>
+<label>Setup and download time, in hours<input id="g-setup" type="number" min="0" step="any" value="1" inputmode="decimal"></label>
+<label>GPU price per hour, in dollars<input id="g-rate" type="number" min="0.01" step="any" value="0.89" inputmode="decimal"></label>
+</div>
+<output for="g-tokens g-epochs g-tps g-setup g-rate"><span class="calc-total" id="g-total"></span><p class="calc-detail" id="g-detail"></p></output>
+</form><p>The starting speed of 1,500 tokens per second is a placeholder, not a benchmark. Replace it with your own, as below. Storage is usually billed on top.</p>
+<h2>Get your real speed first</h2>
+<ol>
+<li>Start the GPU and load your model, dataset and settings exactly as you plan to use them.</li>
+<li>Train for 20 steps.</li>
+<li>Work out batch size × gradient accumulation steps × average tokens per example × 20, then divide by the seconds it took.</li>
+</ol>
+<p>Leave padding out of the token count, or the speed will look better than it is. Put the result in the calculator, and you know the price before you commit to the full run.</p>
+<h2>Which GPU you need</h2>
+<p>The method decides the memory. These are estimates for an 8B model:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it stores</th>
+<th>Rough memory</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Full fine-tuning</td>
+<td>16-bit weights, gradients and optimizer state</td>
+<td>96 GB or more</td>
+</tr>
+<tr>
+<td>LoRA</td>
+<td>16-bit weights, plus small trainable adapters</td>
+<td>16 GB plus working memory</td>
+</tr>
+<tr>
+<td>QLoRA</td>
+<td>4-bit weights, plus small trainable adapters</td>
+<td>5 GB plus working memory</td>
+</tr>
+</tbody></table></div>
+<p>Full fine-tuning needs about 12 bytes per parameter: 2 for the weight, 2 for its gradient and 8 for the Adam optimizer. Eight billion of those is 96 GB before any data goes through.</p>
+<p>QLoRA skips most of that, so an 8B run usually fits on a 24 GB card. Working memory grows with batch size and sequence length. If you run out, lower the batch size and raise gradient accumulation to match.</p>
+<h2>What a GPU costs per hour</h2>
+<p>On-demand prices from <a href="https://www.runpod.io/pricing" target="_blank" rel="noopener" data-program="Runpod">Runpod</a>, checked on 28 December 2026:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>GPU</th>
+<th>Memory</th>
+<th>Price per hour</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>RTX A5000</td>
+<td>24 GB</td>
+<td>$0.27</td>
+</tr>
+<tr>
+<td>RTX 3090</td>
+<td>24 GB</td>
+<td>$0.50</td>
+</tr>
+<tr>
+<td>A40</td>
+<td>48 GB</td>
+<td>$0.59</td>
+</tr>
+<tr>
+<td>RTX 4090</td>
+<td>24 GB</td>
+<td>$0.89</td>
+</tr>
+<tr>
+<td>RTX 5090</td>
+<td>32 GB</td>
+<td>$1.39</td>
+</tr>
+</tbody></table></div>
+<p>Marketplaces such as Vast.ai are often cheaper for the same card. The machines belong to many different owners, so keep private data off them.</p>
+<p>The cheapest hourly rate isn&#39;t always the cheapest run. An RTX 4090 costs about 3.3 times as much per hour as an A5000, so it only wins if it trains more than 3.3 times as fast on your job. The 20-step test tells you that too.</p>
+<h2>The bill that surprises people</h2>
+<p>It&#39;s rarely the training. It&#39;s the GPU left on afterwards. At $0.89 an hour, a forgotten RTX 4090 costs $21.36 a day and about $641 over 30 days.</p>
+<ul>
+<li>Add a command that shuts the machine down when training ends.</li>
+<li>Save checkpoints to storage that outlives the machine.</li>
+<li>Load a small, fixed amount of credit instead of turning on automatic top-ups.</li>
+</ul>
+<h2>When a laptop is enough</h2>
+<p>If you want to learn how training works, you don&#39;t need to rent anything. I <a href="/blog/train-gpt-from-scratch-macbook-air/">trained a 30-million-parameter GPT on a MacBook Air</a> in 11 hours, and it peaked at 5.7 GB of memory.</p>
+<p>Rent when the model no longer fits in memory, or when a run takes so long that you stop trying new ideas. To see what fits on your own machine, use the <a href="/blog/llm-context-length-memory-calculator/">memory calculator</a>.</p>
+
+        </article>
+        <aside class="more"><h2>More articles</h2><ul class="post-list">
+            <li><a href="/blog/train-gpt-from-scratch-macbook-air/"><h3>I trained a GPT from scratch on a 16 GB MacBook Air. It took 11 hours</h3><p>A 30-million-parameter GPT trained on a 16 GB M5 MacBook Air: real speed, memory use and loss, the crash that came first, and what the model learned.</p><span class="meta">29 December 2026 &middot; 5 min read</span></a></li>
+            <li><a href="/blog/llm-context-length-memory-calculator/"><h3>LLM context length memory calculator: what a longer prompt costs in RAM</h3><p>A model that fits at 8k tokens can run out of memory at 32k. Work out the RAM for weights and context, with a calculator and the formula behind it.</p><span class="meta">29 December 2026 &middot; 3 min read</span></a></li>
+            <li><a href="/blog/python-ai-agent-ram-usage/"><h3>How much RAM does a Python AI agent use? Measured, with server costs</h3><p>Measured memory for FastAPI, the OpenAI and Anthropic SDKs, LangGraph and Chroma, then what a server that size costs on DigitalOcean and Hostinger over two years.</p><span class="meta">29 December 2026 &middot; 3 min read</span></a></li>
+</ul></aside>
+    </main>
+    <footer class="main-footer">
+        <div class="footer-container">
+            <p class="copyright">&copy; 2026 Ananya Gulati &middot; <a href="/blog/disclosure/">Affiliate disclosure</a> &middot; <a href="/blog/feed.xml">RSS</a></p>
+            <div class="footer-links">
+                <a href="https://linkedin.com/in/ananya-gulati/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bx bxl-linkedin"></i></a>
+                <a href="https://github.com/ananya-gulati" target="_blank" rel="noopener" aria-label="GitHub"><i class="bx bxl-github"></i></a>
+            </div>
+        </div>
+    </footer>
+    <script src="/script.js"></script>
+    
+    <script src="/blog/blog.js"></script>
+    <script src="/blog/calc-gpu.js"></script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Training a GPT from scratch on a MacBook Air: real results</title>
+    <meta name="description" content="A 30-million-parameter GPT trained on a 16 GB M5 MacBook Air: real speed, memory use and loss, the crash that came first, and what the model learned.">
+    <meta name="author" content="Ananya Gulati">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.ananyagulati.me/blog/train-gpt-from-scratch-macbook-air/">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="alternate" type="application/rss+xml" title="Ananya Gulati" href="/blog/feed.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Ananya Gulati">
+    <meta property="og:url" content="https://www.ananyagulati.me/blog/train-gpt-from-scratch-macbook-air/">
+    <meta property="og:title" content="Training a GPT from scratch on a MacBook Air: real results">
+    <meta property="og:description" content="A 30-million-parameter GPT trained on a 16 GB M5 MacBook Air: real speed, memory use and loss, the crash that came first, and what the model learned.">
+    <meta property="og:image" content="https://www.ananyagulati.me/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"I trained a GPT from scratch on a 16 GB MacBook Air. It took 11 hours","description":"A 30-million-parameter GPT trained on a 16 GB M5 MacBook Air: real speed, memory use and loss, the crash that came first, and what the model learned.","datePublished":"2026-12-29","dateModified":"2026-12-29","url":"https://www.ananyagulati.me/blog/train-gpt-from-scratch-macbook-air/","mainEntityOfPage":"https://www.ananyagulati.me/blog/train-gpt-from-scratch-macbook-air/","image":"https://www.ananyagulati.me/og-image.png","author":{"@type":"Person","@id":"https://www.ananyagulati.me/#person","name":"Ananya Gulati","url":"https://www.ananyagulati.me/"}}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/blog/blog.css">
+    <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'dark')}catch(e){}</script>
+</head>
+<body class="blog-body">
+    <div class="grid-overlay"></div>
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo"><span class="logo-accent">&lt;</span>Ananya<span class="logo-accent">.G /&gt;</span></a>
+            <nav class="nav-links">
+                <a href="/#about" class="nav-link">About</a>
+                <a href="/#experience" class="nav-link">Experience</a>
+                <a href="/#projects" class="nav-link">Projects</a>
+                <a href="/blog/" class="nav-link active">Blog</a>
+                <a href="/#contact" class="nav-link">Contact</a>
+                <a href="/wellness.html" class="nav-link">Mindfulness</a>
+            </nav>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="theme-btn" aria-label="Toggle theme"><i class="bx bx-sun sun-icon"></i><i class="bx bx-moon moon-icon"></i></button>
+                <button class="mobile-menu-toggle" aria-label="Open menu"><i class="bx bx-menu-alt-right"></i></button>
+            </div>
+        </div>
+    </header>
+    <div class="drawer-backdrop"></div>
+    <div class="mobile-drawer">
+        <div>
+            <div class="drawer-header"><span class="logo">&lt;Ananya.G /&gt;</span><button class="close-drawer" aria-label="Close menu"><i class="bx bx-x"></i></button></div>
+            <nav class="drawer-links">
+                <a href="/#about" class="drawer-link">About</a>
+                <a href="/#experience" class="drawer-link">Experience</a>
+                <a href="/#projects" class="drawer-link">Projects</a>
+                <a href="/blog/" class="drawer-link">Blog</a>
+                <a href="/#contact" class="drawer-link">Contact</a>
+                <a href="/wellness.html" class="drawer-link">Mindfulness</a>
+            </nav>
+        </div>
+    </div>
+    <main class="blog-main">
+        <article class="post">
+            <p class="crumb"><a href="/blog/">Blog</a></p>
+            <h1>I trained a GPT from scratch on a 16 GB MacBook Air. It took 11 hours</h1>
+            <p class="meta">By <a href="/">Ananya Gulati</a> &middot; 29 December 2026 &middot; 5 min read</p>
+            
+<p>You can train a small language model on a MacBook Air. Mine has 30 million parameters, and one overnight run took it from random noise to short, readable stories.</p>
+<p>It never learned to answer &quot;How are you?&quot;, though, and the obvious explanation turned out not to be the whole story.</p>
+<div class="table-wrap" tabindex="0"><table><tbody>
+<tr><td>Laptop</td><td>MacBook Air, M5, 16 GB</td></tr>
+<tr><td>Framework</td><td>MLX, Apple's machine learning library</td></tr>
+<tr><td>Model</td><td>29.6M parameters: 8 layers, 512 wide, 8 heads</td></tr>
+<tr><td>Context</td><td>512 tokens</td></tr>
+<tr><td>Data</td><td>TinyStories V2, 542 million tokens</td></tr>
+<tr><td>Training</td><td>60,000 steps, 492 million tokens</td></tr>
+<tr><td>Time</td><td>11 hours 7 minutes</td></tr>
+<tr><td>Average speed</td><td>About 12,300 tokens a second</td></tr>
+<tr><td>Peak memory</td><td>5.7 GB</td></tr>
+</tbody></table></div><p><a href="https://huggingface.co/datasets/roneneldan/TinyStories" target="_blank" rel="noopener">TinyStories</a> is a set of short, simple children&#39;s stories, made so that small models can learn proper English. A model this small wouldn&#39;t get nearly as far on ordinary web pages.</p>
+<h2>The first attempt crashed</h2>
+<p>I started with a batch of 32 sequences, and the run died before printing its first progress line. It had run out of memory.</p>
+<p>The fix was to halve the batch to 16 and double the steps from 30,000 to 60,000. The model still saw the same 492 million tokens, and memory peaked at 5.7 GB.</p>
+<p>The weights, gradients and optimizer state for 30 million parameters come to less than 0.5 GB of that. Nearly everything else is working memory for the batch. So when training runs out of memory, cut the batch before you shrink the model.</p>
+<h2>How the loss fell</h2>
+<figure class="chart" id="loss-chart">
+<figcaption>Validation loss, measured every 2,000 steps. Lower is better.</figcaption>
+<div class="chart-plot"></div>
+<details><summary>See the numbers</summary>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th>Step</th><th>Validation loss</th></tr></thead><tbody>
+<tr><td>2,000</td><td>2.119</td></tr>
+<tr><td>4,000</td><td>1.792</td></tr>
+<tr><td>6,000</td><td>1.662</td></tr>
+<tr><td>8,000</td><td>1.624</td></tr>
+<tr><td>10,000</td><td>1.554</td></tr>
+<tr><td>12,000</td><td>1.526</td></tr>
+<tr><td>14,000</td><td>1.494</td></tr>
+<tr><td>16,000</td><td>1.466</td></tr>
+<tr><td>18,000</td><td>1.459</td></tr>
+<tr><td>20,000</td><td>1.413</td></tr>
+<tr><td>22,000</td><td>1.384</td></tr>
+<tr><td>24,000</td><td>1.393</td></tr>
+<tr><td>26,000</td><td>1.368</td></tr>
+<tr><td>28,000</td><td>1.383</td></tr>
+<tr><td>30,000</td><td>1.384</td></tr>
+<tr><td>32,000</td><td>1.376</td></tr>
+<tr><td>34,000</td><td>1.349</td></tr>
+<tr><td>36,000</td><td>1.335</td></tr>
+<tr><td>38,000</td><td>1.308</td></tr>
+<tr><td>40,000</td><td>1.304</td></tr>
+<tr><td>42,000</td><td>1.280</td></tr>
+<tr><td>44,000</td><td>1.262</td></tr>
+<tr><td>46,000</td><td>1.298</td></tr>
+<tr><td>48,000</td><td>1.244</td></tr>
+<tr><td>50,000</td><td>1.245</td></tr>
+<tr><td>52,000</td><td>1.245</td></tr>
+<tr><td>54,000</td><td>1.243</td></tr>
+<tr><td>56,000</td><td>1.257</td></tr>
+<tr><td>58,000</td><td>1.219</td></tr>
+<tr><td>60,000</td><td>1.242</td></tr>
+</tbody></table></div>
+</details>
+</figure><p>Most of the learning came early. Loss fell from 2.12 at step 2,000 to 1.55 at step 10,000, about two hours in.</p>
+<p>From step 24,000 to 32,000 it hovered between 1.37 and 1.39 and looked finished. It wasn&#39;t. As the learning rate dropped, the loss slid again, down to 1.22 at step 58,000. Stopping at the plateau would have missed that.</p>
+<h2>What it learned, and when</h2>
+<p>At every checkpoint I asked the same six questions with the same random seeds, so any change came from training and not luck. The model only knows stories, so each question was dressed up as one: Tom says something, and Lily replies.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Tom asks</th>
+<th>Lily after 4,000 steps</th>
+<th>Lily after 60,000 steps</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>What is your name?</td>
+<td>&quot;I am Tom. I am a fairy!&quot;</td>
+<td>&quot;My name is Lily!&quot;</td>
+</tr>
+<tr>
+<td>Where is my teddy bear?</td>
+<td>&quot;I don&#39;t know. Maybe it&#39;s a joke.&quot;</td>
+<td>&quot;I don&#39;t know. Let&#39;s look for it.&quot;</td>
+</tr>
+<tr>
+<td>Why are you sad?</td>
+<td>&quot;I lost my toy. It is my favorite toy.&quot;</td>
+<td>&quot;I lost my toy. I hope I can find it.&quot;</td>
+</tr>
+<tr>
+<td>How are you?</td>
+<td>&quot;I am a cat. I am lost. I can&#39;t find my way home.&quot;</td>
+<td>&quot;I am good at reading.&quot;</td>
+</tr>
+</tbody></table></div>
+<p>Getting her own name right took somewhere between 12,000 and 20,000 steps. Answering the &quot;where&quot; question took about 30,000.</p>
+<h2>Why &quot;How are you?&quot; never worked</h2>
+<p>My first guess was that the phrase is rare in children&#39;s stories, so I counted. Across 2.7 million training stories:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Times it appears</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Why are you sad?</td>
+<td>26,073</td>
+</tr>
+<tr>
+<td>What is your name?</td>
+<td>6,430</td>
+</tr>
+<tr>
+<td>How are you?</td>
+<td>609</td>
+</tr>
+<tr>
+<td>Can I come with you?</td>
+<td>501</td>
+</tr>
+</tbody></table></div>
+<p>It is rare. But &quot;Can I come with you?&quot; is rarer still, and Lily handled that one from step 4,000: &quot;Yes, let&#39;s go!&quot;</p>
+<p>I think the difference is how forgiving the question is. Almost any invitation in a story can be answered with &quot;yes&quot;, so the model can lean on every other yes it has seen. &quot;How are you?&quot; has its own set answer. In the stories it is often some version of &quot;I am good, thank you.&quot;</p>
+<p>Lily got as far as &quot;I am good&quot; and then kept going: good at reading, good at playing, good at making things. She had learned half of it.</p>
+<h2>What I&#39;d do differently</h2>
+<ul>
+<li><strong>Close Chrome and Zoom first.</strong> Speed went from about 9,500 to 12,300 tokens a second once I did. Over a run this long, that saves about three hours.</li>
+<li><strong>Test memory before the real run.</strong> Ten training steps on random data are enough to show the peak.</li>
+<li><strong>Keep the best checkpoint separately.</strong> My script overwrote the file every time, so I kept step 60,000 (loss 1.242) and lost step 58,000 (1.219). The gap is small enough to be noise this time.</li>
+<li><strong>Stop the Mac from sleeping.</strong> Start the command with <code>caffeinate -i</code> and keep it plugged in.</li>
+</ul>
+<h2>How big can you go on 16 GB?</h2>
+<p>MLX can use about 11.8 GB on this Mac. I ran a short memory test on larger models, all with a batch of 16 and 512 tokens of context. The times are estimates, scaled from my real run:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Peak memory</th>
+<th>Time for the same training</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>30M (this one)</td>
+<td>5.7 GB</td>
+<td>11 hours, measured</td>
+</tr>
+<tr>
+<td>42M</td>
+<td>7.9 GB</td>
+<td>About 16 hours</td>
+</tr>
+<tr>
+<td>65M</td>
+<td>9.6 GB</td>
+<td>About 25 hours</td>
+</tr>
+<tr>
+<td>92M</td>
+<td>11.5 GB</td>
+<td>About 40 hours</td>
+</tr>
+<tr>
+<td>120M</td>
+<td>14.9 GB</td>
+<td>Unusable: the Mac starts swapping</td>
+</tr>
+</tbody></table></div>
+<p>I&#39;d try 65M next. The 92M model fits only on paper, because any other app that wants memory could crash it.</p>
+<h2>Laptop or rented GPU?</h2>
+<p>For a model this size, the laptop wins. It finished overnight without a rental bill.</p>
+<p>The sums change once a run takes more than a night. An RTX 4090 on <a href="https://www.runpod.io/pricing" target="_blank" rel="noopener" data-program="Runpod">Runpod</a> was $0.89 an hour when I checked on 28 December 2026. Even if it ran no faster than my Mac, the 25-hour run would cost about $22, and the laptop would stay free. The <a href="/blog/qlora-fine-tuning-cost-calculator/">cost calculator</a> works for this too: put in your tokens and a measured speed.</p>
+<p>If you&#39;d rather run an existing model than train one, start with <a href="/blog/llm-context-length-memory-calculator/">how much memory it needs</a>.</p>
+
+        </article>
+        <aside class="more"><h2>More articles</h2><ul class="post-list">
+            <li><a href="/blog/llm-context-length-memory-calculator/"><h3>LLM context length memory calculator: what a longer prompt costs in RAM</h3><p>A model that fits at 8k tokens can run out of memory at 32k. Work out the RAM for weights and context, with a calculator and the formula behind it.</p><span class="meta">29 December 2026 &middot; 3 min read</span></a></li>
+            <li><a href="/blog/python-ai-agent-ram-usage/"><h3>How much RAM does a Python AI agent use? Measured, with server costs</h3><p>Measured memory for FastAPI, the OpenAI and Anthropic SDKs, LangGraph and Chroma, then what a server that size costs on DigitalOcean and Hostinger over two years.</p><span class="meta">29 December 2026 &middot; 3 min read</span></a></li>
+            <li><a href="/blog/qlora-fine-tuning-cost-calculator/"><h3>QLoRA fine-tuning cost calculator: price your own run</h3><p>Published fine-tuning costs vary widely because datasets do. Use your token count, measured speed and GPU rate to price your own run before you start.</p><span class="meta">29 December 2026 &middot; 3 min read</span></a></li>
+</ul></aside>
+    </main>
+    <footer class="main-footer">
+        <div class="footer-container">
+            <p class="copyright">&copy; 2026 Ananya Gulati &middot; <a href="/blog/disclosure/">Affiliate disclosure</a> &middot; <a href="/blog/feed.xml">RSS</a></p>
+            <div class="footer-links">
+                <a href="https://linkedin.com/in/ananya-gulati/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bx bxl-linkedin"></i></a>
+                <a href="https://github.com/ananya-gulati" target="_blank" rel="noopener" aria-label="GitHub"><i class="bx bxl-github"></i></a>
+            </div>
+        </div>
+    </footer>
+    <script src="/script.js"></script>
+    
+    <script src="/blog/blog.js"></script>
+    <script src="/blog/chart-loss.js"></script>
+</body>
+</html>

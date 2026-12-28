@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog: AI and developer tools | Ananya Gulati</title>
+    <meta name="description" content="Practical notes on running, training and hosting AI models, with the arithmetic shown.">
+    <meta name="author" content="Ananya Gulati">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.ananyagulati.me/blog/">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="alternate" type="application/rss+xml" title="Ananya Gulati" href="/blog/feed.xml">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Ananya Gulati">
+    <meta property="og:url" content="https://www.ananyagulati.me/blog/">
+    <meta property="og:title" content="Blog: AI and developer tools | Ananya Gulati">
+    <meta property="og:description" content="Practical notes on running, training and hosting AI models, with the arithmetic shown.">
+    <meta property="og:image" content="https://www.ananyagulati.me/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/blog/blog.css">
+    <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'dark')}catch(e){}</script>
+</head>
+<body class="blog-body">
+    <div class="grid-overlay"></div>
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo"><span class="logo-accent">&lt;</span>Ananya<span class="logo-accent">.G /&gt;</span></a>
+            <nav class="nav-links">
+                <a href="/#about" class="nav-link">About</a>
+                <a href="/#experience" class="nav-link">Experience</a>
+                <a href="/#projects" class="nav-link">Projects</a>
+                <a href="/blog/" class="nav-link active">Blog</a>
+                <a href="/#contact" class="nav-link">Contact</a>
+                <a href="/wellness.html" class="nav-link">Mindfulness</a>
+            </nav>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="theme-btn" aria-label="Toggle theme"><i class="bx bx-sun sun-icon"></i><i class="bx bx-moon moon-icon"></i></button>
+                <button class="mobile-menu-toggle" aria-label="Open menu"><i class="bx bx-menu-alt-right"></i></button>
+            </div>
+        </div>
+    </header>
+    <div class="drawer-backdrop"></div>
+    <div class="mobile-drawer">
+        <div>
+            <div class="drawer-header"><span class="logo">&lt;Ananya.G /&gt;</span><button class="close-drawer" aria-label="Close menu"><i class="bx bx-x"></i></button></div>
+            <nav class="drawer-links">
+                <a href="/#about" class="drawer-link">About</a>
+                <a href="/#experience" class="drawer-link">Experience</a>
+                <a href="/#projects" class="drawer-link">Projects</a>
+                <a href="/blog/" class="drawer-link">Blog</a>
+                <a href="/#contact" class="drawer-link">Contact</a>
+                <a href="/wellness.html" class="drawer-link">Mindfulness</a>
+            </nav>
+        </div>
+    </div>
+    <main class="blog-main">
+        <div class="post-index">
+            <h1>Blog</h1>
+            <p class="lede">Practical notes on running, training and hosting AI models, with the arithmetic shown.</p>
+            <ul class="post-list">
+            <li><a href="/blog/train-gpt-from-scratch-macbook-air/"><h2>I trained a GPT from scratch on a 16 GB MacBook Air. It took 11 hours</h2><p>A 30-million-parameter GPT trained on a 16 GB M5 MacBook Air: real speed, memory use and loss, the crash that came first, and what the model learned.</p><span class="meta">29 December 2026 &middot; 5 min read</span></a></li>
+            <li><a href="/blog/llm-context-length-memory-calculator/"><h2>LLM context length memory calculator: what a longer prompt costs in RAM</h2><p>A model that fits at 8k tokens can run out of memory at 32k. Work out the RAM for weights and context, with a calculator and the formula behind it.</p><span class="meta">29 December 2026 &middot; 3 min read</span></a></li>
+            <li><a href="/blog/python-ai-agent-ram-usage/"><h2>How much RAM does a Python AI agent use? Measured, with server costs</h2><p>Measured memory for FastAPI, the OpenAI and Anthropic SDKs, LangGraph and Chroma, then what a server that size costs on DigitalOcean and Hostinger over two years.</p><span class="meta">29 December 2026 &middot; 3 min read</span></a></li>
+            <li><a href="/blog/qlora-fine-tuning-cost-calculator/"><h2>QLoRA fine-tuning cost calculator: price your own run</h2><p>Published fine-tuning costs vary widely because datasets do. Use your token count, measured speed and GPU rate to price your own run before you start.</p><span class="meta">29 December 2026 &middot; 3 min read</span></a></li>
+            </ul>
+        </div>
+    </main>
+    <footer class="main-footer">
+        <div class="footer-container">
+            <p class="copyright">&copy; 2026 Ananya Gulati &middot; <a href="/blog/disclosure/">Affiliate disclosure</a> &middot; <a href="/blog/feed.xml">RSS</a></p>
+            <div class="footer-links">
+                <a href="https://linkedin.com/in/ananya-gulati/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bx bxl-linkedin"></i></a>
+                <a href="https://github.com/ananya-gulati" target="_blank" rel="noopener" aria-label="GitHub"><i class="bx bxl-github"></i></a>
+            </div>
+        </div>
+    </footer>
+    <script src="/script.js"></script>
+    
+    <script src="/blog/blog.js"></script>
+    
+</body>
+</html>

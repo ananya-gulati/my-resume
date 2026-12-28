@@ -18,4 +18,26 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+  <!-- blog:start -->
+  <url>
+    <loc>https://www.ananyagulati.me/blog/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.ananyagulati.me/blog/train-gpt-from-scratch-macbook-air/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.ananyagulati.me/blog/llm-context-length-memory-calculator/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.ananyagulati.me/blog/python-ai-agent-ram-usage/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.ananyagulati.me/blog/qlora-fine-tuning-cost-calculator/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <!-- blog:end -->
 </urlset>

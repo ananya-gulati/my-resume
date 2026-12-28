@@ -1,0 +1,17 @@
+{
+  "hostinger-vps": {
+    "program": "Hostinger",
+    "url": "https://www.hostinger.com/vps-hosting",
+    "affiliate": ""
+  },
+  "digitalocean-droplets": {
+    "program": "DigitalOcean",
+    "url": "https://www.digitalocean.com/pricing/droplets",
+    "affiliate": ""
+  },
+  "runpod": {
+    "program": "Runpod",
+    "url": "https://www.runpod.io/pricing",
+    "affiliate": ""
+  }
+}
